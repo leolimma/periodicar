@@ -1,0 +1,10 @@
+{
+  "name": "Tabela Periódica Interativa & RA",
+  "description": "Explorador da Tabela Periódica em Português com características completas, vídeos do YouTube e Câmera com Realidade Aumentada (RA) 3D via QR Code.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
