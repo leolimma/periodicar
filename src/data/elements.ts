@@ -147,7 +147,7 @@ export const ELEMENTS: ChemicalElement[] = [
     boilingPoint: 1342,
     discoveryYear: 1817,
     discoveredBy: 'Johan August Arfwedson',
-    summary: 'O metal mais leve da Tabela Periódica. É tão macio que pode ser cortado com uma faca e flutua na água.',
+    summary: 'O metal mais leve da Tabela Periódica. É tão macio que pode ser cortado com uma faca simples e flutua na água.',
     applications: ['Baterias recarregáveis para smartphones e veículos elétricos', 'Medicamentos estabilizadores do humor', 'Ligas metálicas aeroespaciais leves'],
     safetyInfo: 'Reage violentamente com a água, liberando gás hidrogênio.',
     youtubeVideoId: 'f0X1e4cTz30',
@@ -779,7 +779,7 @@ export const ELEMENTS: ChemicalElement[] = [
 ];
 
 // Helper to auto-generate basic info for remaining 118 elements if needed
-const ALL_118_NAMES: [number, string, string, ElementCategory, number, number, number, 's'|'p'|'d'|'f', 'solido'|'liquido'|'gas'|'sintetico'][] = [
+const ALL_118_NAMES: [number, string, string, ElementCategory, number, number, number, 's' | 'p' | 'd' | 'f', 'solido' | 'liquido' | 'gas' | 'sintetico'][] = [
   [1, 'H', 'Hidrogênio', 'nao-metal', 1.008, 1, 1, 's', 'gas'],
   [2, 'He', 'Hélio', 'gas-nobre', 4.0026, 1, 18, 's', 'gas'],
   [3, 'Li', 'Lítio', 'metal-alcalino', 6.94, 2, 1, 's', 'solido'],
