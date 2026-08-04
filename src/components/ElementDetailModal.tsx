@@ -17,7 +17,7 @@ export const ElementDetailModal: React.FC<ElementDetailModalProps> = ({
   onClose,
   onOpenARWithElement
 }) => {
-  const [activeTab, setActiveTab] = useState<'info' | 'video' | 'ar'>('info');
+  const [activeTab, setActiveTab] = useState<'video' | 'info' | 'ar'>('video');
 
   const catInfo = CATEGORY_DETAILS[element.category];
 
@@ -66,17 +66,6 @@ export const ElementDetailModal: React.FC<ElementDetailModalProps> = ({
         {/* Modal Tabs Navigation */}
         <div className="px-3 sm:px-6 border-b border-slate-200 bg-slate-100 flex items-center gap-1 sm:gap-2 overflow-x-auto">
           <button
-            onClick={() => setActiveTab('info')}
-            className={`py-3 px-3 text-xs font-mono font-bold flex items-center gap-1.5 border-b-2 transition-all shrink-0 ${
-              activeTab === 'info'
-                ? 'border-indigo-600 text-indigo-600 font-black'
-                : 'border-transparent text-slate-600 hover:text-slate-900'
-            }`}
-          >
-            <Info className="w-4 h-4" /> Propriedades
-          </button>
-
-          <button
             onClick={() => setActiveTab('video')}
             className={`py-3 px-3 text-xs font-mono font-bold flex items-center gap-1.5 border-b-2 transition-all shrink-0 ${
               activeTab === 'video'
@@ -85,6 +74,17 @@ export const ElementDetailModal: React.FC<ElementDetailModalProps> = ({
             }`}
           >
             <Youtube className="w-4 h-4" /> Vídeo YouTube
+          </button>
+
+          <button
+            onClick={() => setActiveTab('info')}
+            className={`py-3 px-3 text-xs font-mono font-bold flex items-center gap-1.5 border-b-2 transition-all shrink-0 ${
+              activeTab === 'info'
+                ? 'border-indigo-600 text-indigo-600 font-black'
+                : 'border-transparent text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Info className="w-4 h-4" /> Propriedades
           </button>
 
           <button
