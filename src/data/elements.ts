@@ -123,7 +123,7 @@ export const ELEMENTS: ChemicalElement[] = [
     summary: 'Gás nobre inerte e superleve. Não reage facilmente com outros elementos e tem o menor ponto de ebulição de todas as substâncias.',
     applications: ['Resfriamento de ímãs supercondutores em ressonância magnética', 'Enchimento de balões e dirigíveis', 'Misturas de mergulho profundo'],
     safetyInfo: 'Gás sob pressão. Risco de asfixia em ambientes fechados.',
-    youtubeVideoId: 'd48AOpRjBdg',
+    youtubeVideoId: '15BaMGRgH58',
     characterName: 'HeliBot',
     characterPersonality: 'Ahoj! Eu sou o HeliBot! Flutuo nas alturas e resfrio os supercomputadores do planeta com meu sopro ultragelado!',
     characterColor: '#a855f7'
