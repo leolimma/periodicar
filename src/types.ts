@@ -35,14 +35,7 @@ export interface ChemicalElement {
   applications: string[];
   safetyInfo?: string;
   youtubeVideoId: string; // YouTube video ID (e.g., '6rdmpxaA_1A' for Hydrogen, 'Hg2M2Jm8Cgg', etc.)
-  characterName: string; // 3D Mascot Character name
-  characterPersonality: string; // Personality phrase for 3D mascot speech bubble
-  characterColor: string; // Hex color for 3D character light/glow
-}
-
-export interface QRScanResult {
-  elementNumber: number;
-  symbol: string;
-  name: string;
-  rawCode: string;
+  characterName?: string;
+  characterPersonality?: string;
+  characterColor?: string;
 }

@@ -35,5 +35,5 @@
 
   <!-- Central Atom Core -->
   <circle cx="256" cy="256" r="64" fill="url(#atomGrad)" filter="url(#glow)" />
-  <text x="256" y="276" font-family="monospace, sans-serif" font-weight="900" font-size="58" fill="#ffffff" text-anchor="middle">RA</text>
+  <text x="256" y="276" font-family="monospace, sans-serif" font-weight="900" font-size="58" fill="#ffffff" text-anchor="middle">EP</text>
 </svg>

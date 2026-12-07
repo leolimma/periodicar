@@ -20,5 +20,5 @@
   <circle cx="154" cy="62" r="5" fill="#fbbf24"/>
 
   <circle cx="96" cy="96" r="25" fill="url(#atomGrad192)" />
-  <text x="96" y="104" font-family="monospace, sans-serif" font-weight="900" font-size="22" fill="#ffffff" text-anchor="middle">RA</text>
+  <text x="96" y="104" font-family="monospace, sans-serif" font-weight="900" font-size="22" fill="#ffffff" text-anchor="middle">EP</text>
 </svg>

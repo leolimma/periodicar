@@ -1,7 +1,7 @@
 {
-  "name": "Tabela Periódica Interativa & RA",
-  "short_name": "Tabela RA",
-  "description": "Explorador da Tabela Periódica em Português com Modelos Atômicos 3D, Realidade Aumentada (RA), vídeos do YouTube e Professor Quântico IA.",
+  "name": "Tabela Periódica Interativa & QR Code",
+  "short_name": "ElementalPro",
+  "description": "Explorador da Tabela Periódica em Português com Modelos Atômicos 3D, QR Codes interativos, vídeos do YouTube e Professor Quântico IA.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0f172a",

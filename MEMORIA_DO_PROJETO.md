@@ -1,5 +1,5 @@
 # 🧠 MEMÓRIA DE PROJETO E DIRETRIZES DE PRESERVAÇÃO
-## Projeto: ELEMENTALPRO (Tabela Periódica Interativa & RA 3D)
+## Projeto: ELEMENTALPRO (Tabela Periódica Interativa & QR Code)
 
 > **AVISO CRÍTICO PARA DESENVOLVEDORES E AGENTES DE IA:**  
 > Este documento é a **Memória Oficial do Projeto**. Ele detalha todas as funcionalidades já construídas, a árvore de dependências, os contratos de dados, a arquitetura de estado e o **Manual de Não-Regressão**.  
@@ -9,13 +9,15 @@
 
 ## 1. Visão Geral da Arquitetura
 
-O **ELEMENTALPRO** é um Progressive Web App (PWA) de alta fidelidade desenvolvido com React 19, TypeScript e Vite. O sistema combina renderização gráfica 3D (Three.js), visão computacional para Realidade Aumentada (jsQR), Inteligência Artificial generativa (Google Gemini) e integração multimídia (YouTube & Web Speech API).
+O **ELEMENTALPRO** é um Progressive Web App (PWA) de alta fidelidade desenvolvido com React 19, TypeScript e Vite. O sistema combina visualização interativa da Tabela Periódica, modelos atômicos 3D (Three.js), integração multimídia com YouTube como página principal do elemento, leitura/geração de QR Codes com direcionamento por URL e Inteligência Artificial generativa (Google Gemini).
+
+*(Nota histórica: Recursos de Realidade Aumentada com avatares 3D sobre a câmera foram removidos intencionalmente para manter o foco em QR Codes que direcionam diretamente para a página e vídeo de cada elemento.)*
 
 ### Stack Tecnológico Homologado:
 - **Frontend Core**: React 19 (`^19.0.1`), TypeScript (`~5.8.2`), Vite (`^6.2.3`)
 - **Estilização**: TailwindCSS v4 (`^4.1.14`) via `@tailwindcss/vite`
-- **Renderização 3D**: Three.js (`^0.185.1`) + `@types/three` (`^0.185.3`)
-- **Visão Computacional & AR**: `jsqr` (`^1.4.0`) para decodificação contínua de QR Codes em vídeo WebRTC
+- **Renderização 3D**: Three.js (`^0.185.1`) + `@types/three` (`^0.185.3`) no `BohrAtom3D.tsx`
+- **Visão Computacional & QR**: `jsqr` (`^1.4.0`) para decodificação contínua de QR Codes em vídeo WebRTC
 - **Geração de QR Code**: `qrcode.react` (`^4.2.0`)
 - **Ícones & UI**: `lucide-react` (`^0.546.0`), animações CSS customizadas em `src/index.css`
 - **Backend / Serverless**:
@@ -35,19 +37,16 @@ O **ELEMENTALPRO** é um Progressive Web App (PWA) de alta fidelidade desenvolvi
 | **Visualização por Famílias** | `src/components/PeriodicTable.tsx` | ✅ Concluído | Agrupamento dos elementos pelas 10 categorias químicas com badges e contagens. |
 | **Filtros e Busca em Tempo Real** | `src/components/PeriodicTable.tsx` | ✅ Concluído | Busca por Nome, Símbolo ou Número Atômico; Filtro por Estado Físico (Sólido, Líquido, Gás, Sintético); Filtro por Categoria. |
 | **Preview Card ao Passar o Mouse** | `src/components/PeriodicTable.tsx` | ✅ Concluído | Card flutuante no canto inferior direito para telas desktop com resumo imediato. |
-| **Modal de Detalhes do Elemento** | `src/components/ElementDetailModal.tsx` | ✅ Concluído | Drawer responsivo (bottom-sheet no mobile, modal central no desktop) com abas: Vídeo YouTube, Propriedades e RA/QR Code. |
+| **Modal de Detalhes do Elemento** | `src/components/ElementDetailModal.tsx` | ✅ Concluído | Drawer responsivo com aba principal padrão **`video`** (Vídeo YouTube), além de `info` (Propriedades + Bohr 3D) e `qr` (QR Code + link copiável). |
 | **Átomo de Bohr em 3D** | `src/components/BohrAtom3D.tsx` | ✅ Concluído | Modelo 3D interativo Three.js com núcleo (prótons e nêutrons) e elétrons orbitando em até 7 camadas esféricas conforme a configuração eletrônica real. |
 | **Player e Busca Multimídia** | `src/components/YouTubeElementVideo.tsx` | ✅ Concluído | Player incorporado YouTube com links diretos para Periodic Videos e canais brasileiros de química. |
-| **Scanner RA com Câmera Real** | `src/components/ARScanner.tsx` | ✅ Concluído | Feed WebRTC contínuo analisado via `jsQR` em canvas oculto a 60fps. Suporte a troca de câmera frontal/traseira (`facingMode`). |
-| **Simulador de QR Code RA** | `src/components/ARScanner.tsx` | ✅ Concluído | Drawer embutido que permite simular a leitura de qualquer elemento mesmo sem câmera ou QR impresso. |
-| **Avatar 3D do Elemento em RA** | `src/components/ARCharacter3D.tsx` | ✅ Concluído | Personagem 3D robótico/cristalino customizado para a categoria do elemento, com emblema 3D gerado via Canvas Texture, anéis atômicos e partículas. |
-| **Voz Sintetizada do Mascote** | `src/components/ARCharacter3D.tsx` | ✅ Concluído | Discurso audível via Web Speech API (`pt-BR`) da personalidade de cada elemento químico. |
-| **Interações do Avatar 3D** | `src/components/ARCharacter3D.tsx` | ✅ Concluído | Rotação por toque/arraste suave, animações especiais (`Posicionar`, `Dançar`, `Carga`). |
-| **Galeria de Cartas QR Imprimíveis** | `src/components/QRGalleryModal.tsx` | ✅ Concluído | Lista completa de cartas em alta resolução com acionamento nativo de impressão (`window.print()`). |
+| **Roteamento & Parsing de QR Code** | `src/utils/elementQR.ts` & `src/App.tsx` | ✅ Concluído | Gera URL canônica (`/?element=<n>`) para cada QR Code e interpreta URLs (`?element=`, `/element/`), formato legado (`ELEMENT:n`) ou símbolo/número diretamente. |
+| **Leitor de QR Code (Câmera + Simulador)** | `src/components/QRScanner.tsx` | ✅ Concluído | Feed WebRTC analisado via `jsQR` em canvas oculto. Ao detectar um QR válido, fecha a câmera e direciona imediatamente para a página do elemento na aba de vídeo. |
+| **Galeria de Cartas QR Imprimíveis** | `src/components/QRGalleryModal.tsx` | ✅ Concluído | Lista completa de cartas com QR Code de URL direta, acionamento de impressão (`window.print()`) e botão para abrir a página/vídeo do elemento. |
 | **Professor Quântico (Chatbot IA)** | `src/components/AIChemistModal.tsx` | ✅ Concluído | Chat com respostas do modelo `gemini-3.6-flash`, perguntas sugeridas e layout adaptável. |
 | **API Gemini Local & Netlify** | `server.ts` & `netlify/functions/api.ts` | ✅ Concluído | Rota `POST /api/ai/chemistry` com fallback elegante caso a chave não esteja configurada. |
-| **Menu Inferior Mobile** | `src/components/MobileBottomNav.tsx` | ✅ Concluído | Barra de navegação fixa inferior com abas: Tabela, Scanner RA e Prof. IA. |
-| **Instalação PWA & Suporte Offline** | `public/sw.js` & `public/manifest.json` | ✅ Concluído | Notificação e botão para instalação PWA, cache estático e Service Worker ativo. |
+| **Menu Inferior Mobile** | `src/components/MobileBottomNav.tsx` | ✅ Concluído | Barra de navegação fixa inferior com 4 abas: Tabela, Ler QR, Cartas QR e Prof. IA. |
+| **Instalação PWA & Suporte Offline** | `public/sw.js` & `public/manifest.json` | ✅ Concluído | Notificação e botão para instalação PWA, cache estático e Service Worker ativo (`tabela-periodica-v2`). |
 | **Modal Informativo "Sobre"** | `src/components/AboutModal.tsx` | ✅ Concluído | Informações sobre o ElementalPro e suas tecnologias. |
 
 ---
@@ -94,9 +93,9 @@ export interface ChemicalElement {
   applications: string[];
   safetyInfo?: string;
   youtubeVideoId: string;
-  characterName: string;
-  characterPersonality: string;
-  characterColor: string;
+  characterName?: string;
+  characterPersonality?: string;
+  characterColor?: string;
 }
 ```
 
@@ -126,23 +125,24 @@ periodicar/
 │   ├── pwa-512.svg / .png    # Ícones PWA
 │   └── apple-touch-icon.png  # Ícone para dispositivos iOS
 └── src/
-    ├── App.tsx               # Orquestrador central de estado da aplicação
+    ├── App.tsx               # Orquestrador central de estado e sincronização de URL (?element=)
     ├── index.css             # Diretivas do Tailwind e animações (@keyframes)
     ├── main.tsx              # Inicialização do React e registro do Service Worker
     ├── types.ts              # Definições de tipos TypeScript
+    ├── utils/
+    │   └── elementQR.ts      # Geração de URL e parser universal de QR Codes de elementos
     ├── data/
     │   └── elements.ts       # Base de dados dos 118 elementos e getFullElementList()
     └── components/
         ├── AboutModal.tsx        # Modal com histórico e detalhes do app
         ├── AIChemistModal.tsx    # Chatbot com Professor Quântico (Gemini)
-        ├── ARCharacter3D.tsx     # Renderizador Three.js do mascote 3D em RA
-        ├── ARScanner.tsx         # Leitor de QR Code pela câmera + simulador
         ├── BohrAtom3D.tsx        # Modelo atômico 3D de Bohr
-        ├── ElementDetailModal.tsx# Detalhes do elemento (Vídeo, Propriedades, QR)
+        ├── ElementDetailModal.tsx# Detalhes do elemento (Vídeo como principal, Propriedades, QR Code)
         ├── Header.tsx            # Cabeçalho da aplicação (desktop & branding)
-        ├── MobileBottomNav.tsx   # Barra de navegação inferior mobile
+        ├── MobileBottomNav.tsx   # Barra de navegação inferior mobile (Tabela, Ler QR, Cartas QR, Prof. IA)
         ├── PeriodicTable.tsx     # Tabela periódica com 3 modos de visualização
-        ├── QRGalleryModal.tsx    # Galeria de cartas QR para impressão
+        ├── QRGalleryModal.tsx    # Galeria de cartas QR para impressão e acesso ao vídeo
+        ├── QRScanner.tsx         # Leitor de QR Code pela câmera + simulador
         └── YouTubeElementVideo.tsx # Player e busca de vídeos educativos
 ```
 
@@ -159,17 +159,19 @@ Ao realizar qualquer nova alteração, adição ou refatoração no projeto, sig
 2. **Modos de Exibição**:
    - Não remova os seletores `classic`, `cards` e `families`. Usuários em celulares dependem do modo `cards` ou `families` quando não desejam deslizar horizontalmente o grid de 18 colunas.
 
-### ⚠️ Regra 2: Ciclo de Vida Three.js e Descarte de Recursos
-1. **Limpeza de Memória (`dispose`)**:
-   - Tanto `BohrAtom3D.tsx` quanto `ARCharacter3D.tsx` criam instâncias WebGL pesadas. O hook `useEffect` de ambos **deve obrigatoriamente conter a limpeza** (`cancelAnimationFrame`, remoção do canvas do DOM e `renderer.dispose()`).
-2. **Refs de Ação no 3D**:
-   - No `ARCharacter3D.tsx`, os estados como `characterAction` utilizam `actionRef` para não recriar a cena WebGL a cada clique nos botões ("Posicionar", "Dançar", "Carga"). **Nunca desmonte e remonte o WebGL por simples mudança de animação**, pois isso causa travamentos e tela preta em dispositivos móveis.
+### ⚠️ Regra 2: Fluxo de QR Code e Página Principal de Vídeo (`elementQR.ts`, `ElementDetailModal.tsx`, `QRScanner.tsx`, `QRGalleryModal.tsx`)
+1. **Aba Principal Padrão**:
+   - O `ElementDetailModal.tsx` **deve sempre abrir na aba `'video'`** (inclusive ao trocar de elemento via URL ou leitura de QR).
+2. **Formato de QR Code com URL + Compatibilidade Retroativa**:
+   - Os QR Codes gerados em `ElementDetailModal` e `QRGalleryModal` usam `getElementQRUrl(element.number)` (`${origin}/?element=${number}`) para funcionar tanto na câmera nativa do celular quanto no leitor interno.
+   - O parser `parseElementFromQR` deve manter compatibilidade com URLs (`?element=`, `/element/`), formato legado (`ELEMENT:1`) e símbolo/número diretos.
+3. **Liberação de Câmera (`QRScanner.tsx`)**:
+   - Sempre encerrar as tracks do `MediaStream` via `streamRef` ao detectar um QR Code ou fechar o leitor, evitando câmera presa em background.
+   - Manter o Simulador de QR Code acessível quando não houver câmera disponível.
 
-### ⚠️ Regra 3: Pipeline de Visão Computacional (`ARScanner.tsx`)
-1. **Tratamento de Câmera e Fallback**:
-   - Se a permissão de câmera for negada ou o dispositivo não tiver câmera, o estado `cameraError` é disparado, mas o usuário **não pode ficar bloqueado**. O Simulador de QR Code (`setShowSimulatedQRs(true)`) deve continuar acessível.
-2. **Formato dos QR Codes**:
-   - O decodificador reconhece os formatos: `"ELEMENT:1"`, `"1"`, `"H"`, `"ELEMENT:H"`. Se alterar o gerador de QR Code em `ElementDetailModal` ou `QRGalleryModal`, preserve a compatibilidade com esse padrão.
+### ⚠️ Regra 3: Ciclo de Vida Three.js e Descarte de Recursos (`BohrAtom3D.tsx`)
+1. **Limpeza de Memória (`dispose`)**:
+   - `BohrAtom3D.tsx` cria instâncias WebGL. O hook `useEffect` **deve obrigatoriamente conter a limpeza** (`cancelAnimationFrame`, remoção do canvas do DOM e `renderer.dispose()`).
 
 ### ⚠️ Regra 4: Compatibilidade de Inteligência Artificial (`server.ts` & Netlify)
 1. **Dupla Implementação da Rota `/api/ai/chemistry`**:
@@ -193,10 +195,9 @@ Ao realizar qualquer nova alteração, adição ou refatoração no projeto, sig
 Antes de concluir qualquer tarefa futura neste repositório, certifique-se de validar os seguintes pontos:
 
 - [ ] **Tabela Periódica**: Abrir no modo Clássico, Cards e Famílias; filtrar por "Gás" e buscar "H"; limpar filtros.
-- [ ] **Modal de Detalhes**: Clicar em um elemento (ex: Lítio, Ouro, Hidrogênio) e verificar se as 3 abas (Vídeo, Propriedades, QR Code) abrem normalmente.
-- [ ] **Bohr 3D**: Verificar se os elétrons estão girando suavemente na aba "Propriedades".
-- [ ] **Scanner RA**: Abrir a câmera RA e, se a câmera não abrir, testar o "Simulador de QR Code" clicando em um elemento para abrir o avatar 3D.
-- [ ] **Avatar 3D**: Testar a fala ("Ouvir Personagem"), os botões de ação ("Dançar", "Carga") e a rotação via toque/mouse.
+- [ ] **Acesso Direto por URL**: Acessar `/?element=6` no navegador e confirmar que o modal de Carbono abre automaticamente na aba **Vídeo YouTube**.
+- [ ] **Modal de Detalhes**: Clicar em um elemento e verificar se a aba inicial é **Vídeo YouTube**, e se **Propriedades** (com Bohr 3D) e **QR Code** (com botão Copiar e Assistir Vídeo) funcionam normalmente.
+- [ ] **Leitor de QR Code**: Abrir "Ler QR Code" e testar o "Simulador de QR Code" clicando em um elemento para confirmar o direcionamento para a página do elemento na aba de vídeo.
 - [ ] **Professor Quântico**: Abrir o chat e enviar uma pergunta (ou clicar nas sugestões) para validar o endpoint `/api/ai/chemistry`.
-- [ ] **Cartas QR**: Abrir a galeria de cartas e testar a busca e o botão de imprimir.
+- [ ] **Cartas QR**: Abrir a galeria de cartas, testar a busca, o botão "Abrir Página & Vídeo" e o botão de imprimir.
 - [ ] **PWA / Service Worker**: Verificar se o console não acusa erros no registro do `sw.js`.

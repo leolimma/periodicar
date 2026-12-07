@@ -2,14 +2,15 @@ import React, { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { getFullElementList, CATEGORY_DETAILS } from '../data/elements';
 import { ChemicalElement } from '../types';
-import { X, Printer, Search, QrCode, Filter, Camera } from 'lucide-react';
+import { getElementQRUrl } from '../utils/elementQR';
+import { X, Printer, Search, QrCode, Filter, Youtube } from 'lucide-react';
 
 interface QRGalleryModalProps {
   onClose: () => void;
-  onOpenARWithElement: (element: ChemicalElement) => void;
+  onSelectElement: (element: ChemicalElement) => void;
 }
 
-export const QRGalleryModal: React.FC<QRGalleryModalProps> = ({ onClose, onOpenARWithElement }) => {
+export const QRGalleryModal: React.FC<QRGalleryModalProps> = ({ onClose, onSelectElement }) => {
   const allElements = getFullElementList();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -40,10 +41,10 @@ export const QRGalleryModal: React.FC<QRGalleryModalProps> = ({ onClose, onOpenA
             </div>
             <div>
               <h2 className="text-sm sm:text-lg font-black text-slate-900 leading-snug">
-                Cartas QR Codes Imprimíveis para RA
+                Cartas QR Codes Imprimíveis
               </h2>
               <p className="text-[11px] text-slate-600 font-medium hidden sm:block">
-                Imprima ou escaneie as cartas para projetar os modelos e avatares 3D em Realidade Aumentada
+                Imprima ou escaneie as cartas para abrir diretamente a página e o vídeo de cada elemento
               </p>
             </div>
           </div>
@@ -130,7 +131,7 @@ export const QRGalleryModal: React.FC<QRGalleryModalProps> = ({ onClose, onOpenA
 
               {/* QR Code Graphic */}
               <div className="bg-slate-50 p-2 sm:p-3 rounded-xl shadow-inner border border-slate-200 group-hover:scale-105 transition-transform">
-                <QRCodeSVG value={`ELEMENT:${elem.number}`} size={110} level="M" />
+                <QRCodeSVG value={getElementQRUrl(elem.number)} size={110} level="M" />
               </div>
 
               {/* Element Name & Symbol */}
@@ -143,12 +144,12 @@ export const QRGalleryModal: React.FC<QRGalleryModalProps> = ({ onClose, onOpenA
                 </p>
               </div>
 
-              {/* Action Button: Launch AR directly */}
+              {/* Action Button: Open Element Video Page */}
               <button
-                onClick={() => onOpenARWithElement(elem)}
+                onClick={() => onSelectElement(elem)}
                 className="w-full py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-xl text-[11px] font-mono font-bold flex items-center justify-center gap-1 transition-all print:hidden active:scale-95"
               >
-                <Camera className="w-3.5 h-3.5" /> Personagem 3D (RA)
+                <Youtube className="w-3.5 h-3.5 text-red-600" /> Abrir Página & Vídeo
               </button>
             </div>
           );

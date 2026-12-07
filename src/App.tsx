@@ -1,9 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ChemicalElement } from './types';
+import { getFullElementList } from './data/elements';
+import { getElementFromCurrentUrl } from './utils/elementQR';
 import { Header } from './components/Header';
 import { PeriodicTable } from './components/PeriodicTable';
 import { ElementDetailModal } from './components/ElementDetailModal';
-import { ARScanner } from './components/ARScanner';
+import { QRScanner } from './components/QRScanner';
 import { QRGalleryModal } from './components/QRGalleryModal';
 import { AIChemistModal } from './components/AIChemistModal';
 import { AboutModal } from './components/AboutModal';
@@ -11,9 +13,12 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { Atom, ShieldCheck } from 'lucide-react';
 
 export default function App() {
-  const [selectedElement, setSelectedElement] = useState<ChemicalElement | null>(null);
-  const [showARScanner, setShowARScanner] = useState<boolean>(false);
-  const [arTargetElement, setArTargetElement] = useState<ChemicalElement | undefined>(undefined);
+  const allElements = useMemo(() => getFullElementList(), []);
+
+  const [selectedElement, setSelectedElement] = useState<ChemicalElement | null>(() =>
+    getElementFromCurrentUrl(getFullElementList())
+  );
+  const [showQRScanner, setShowQRScanner] = useState<boolean>(false);
   const [showQRGallery, setShowQRGallery] = useState<boolean>(false);
   const [showAIChemist, setShowAIChemist] = useState<boolean>(false);
   const [showAbout, setShowAbout] = useState<boolean>(false);
@@ -21,6 +26,19 @@ export default function App() {
   // PWA install prompt state
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [isInstalled, setIsInstalled] = useState<boolean>(false);
+
+  // Sync URL navigation (supports direct QR Code URLs like /?element=6 or /element/6)
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const matched = getElementFromCurrentUrl(allElements);
+      if (matched) {
+        setSelectedElement(matched);
+      }
+    };
+
+    window.addEventListener('popstate', syncFromUrl);
+    return () => window.removeEventListener('popstate', syncFromUrl);
+  }, [allElements]);
 
   useEffect(() => {
     if (window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone) {
@@ -68,48 +86,57 @@ export default function App() {
   };
 
   // Active bottom nav tab state for mobile
-  const [activeNavTab, setActiveNavTab] = useState<'table' | 'ar' | 'qr' | 'ai'>('table');
+  const [activeNavTab, setActiveNavTab] = useState<'table' | 'scanner' | 'qr' | 'ai'>('table');
 
-  const handleOpenARWithElement = (element: ChemicalElement) => {
-    setSelectedElement(null);
-    setArTargetElement(element);
-    setShowARScanner(true);
-    setActiveNavTab('ar');
+  const handleSelectElement = (element: ChemicalElement) => {
+    setShowQRScanner(false);
+    setShowQRGallery(false);
+    setSelectedElement(element);
+    setActiveNavTab('table');
+    if (typeof window !== 'undefined' && window.history?.replaceState) {
+      window.history.replaceState(null, '', `/?element=${element.number}`);
+    }
   };
 
-  const handleOpenARCamera = () => {
-    setArTargetElement(undefined);
-    setShowARScanner(true);
-    setActiveNavTab('ar');
+  const handleCloseElement = () => {
+    setSelectedElement(null);
+    if (typeof window !== 'undefined' && window.history?.replaceState) {
+      window.history.replaceState(null, '', '/');
+    }
+  };
+
+  const handleOpenQRScanner = () => {
+    setShowQRGallery(false);
+    setShowAIChemist(false);
+    setShowQRScanner(true);
+    setActiveNavTab('scanner');
   };
 
   const handleOpenQRGallery = () => {
+    setShowQRScanner(false);
+    setShowAIChemist(false);
     setShowQRGallery(true);
     setActiveNavTab('qr');
   };
 
   const handleOpenAIChemist = () => {
+    setShowQRScanner(false);
+    setShowQRGallery(false);
     setShowAIChemist(true);
     setActiveNavTab('ai');
   };
 
-  const handleSelectNavTab = (tab: 'table' | 'ar' | 'qr' | 'ai') => {
+  const handleSelectNavTab = (tab: 'table' | 'scanner' | 'qr' | 'ai') => {
     setActiveNavTab(tab);
     if (tab === 'table') {
-      setShowARScanner(false);
+      setShowQRScanner(false);
       setShowQRGallery(false);
       setShowAIChemist(false);
-    } else if (tab === 'ar') {
-      setShowQRGallery(false);
-      setShowAIChemist(false);
-      handleOpenARCamera();
+    } else if (tab === 'scanner') {
+      handleOpenQRScanner();
     } else if (tab === 'qr') {
-      setShowARScanner(false);
-      setShowAIChemist(false);
       handleOpenQRGallery();
     } else if (tab === 'ai') {
-      setShowARScanner(false);
-      setShowQRGallery(false);
       handleOpenAIChemist();
     }
   };
@@ -118,7 +145,7 @@ export default function App() {
     <div className="min-h-screen bg-gradient-to-br from-slate-100 via-indigo-50/40 to-sky-50 text-slate-900 font-sans selection:bg-indigo-600 selection:text-white flex flex-col justify-between pb-20 md:pb-0">
       {/* Navigation Header */}
       <Header
-        onOpenAR={handleOpenARCamera}
+        onOpenQRScanner={handleOpenQRScanner}
         onOpenQRGallery={handleOpenQRGallery}
         onOpenAIChemist={handleOpenAIChemist}
       />
@@ -134,7 +161,7 @@ export default function App() {
             <span className="text-[11px] text-slate-500 font-mono font-semibold">118 Elementos</span>
           </div>
 
-          <PeriodicTable onSelectElement={elem => setSelectedElement(elem)} />
+          <PeriodicTable onSelectElement={handleSelectElement} />
         </section>
       </main>
 
@@ -143,12 +170,12 @@ export default function App() {
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2.5 font-sans">
           <p className="flex items-center gap-1.5 font-mono text-xs text-slate-700 font-semibold">
             <ShieldCheck className="w-4 h-4 text-emerald-600" />
-            ELEMENTAL<span className="text-indigo-600">PRO</span> • PWA & Realidade Aumentada
+            ELEMENTAL<span className="text-indigo-600">PRO</span> • PWA & QR Code
           </p>
 
           <div className="flex items-center gap-3 text-slate-500 font-mono text-[11px]">
-            <button onClick={handleOpenARCamera} className="hover:text-indigo-600 transition-colors">
-              Câmera RA
+            <button onClick={handleOpenQRScanner} className="hover:text-indigo-600 transition-colors">
+              Ler QR Code
             </button>
             <span>•</span>
             <button onClick={handleOpenAIChemist} className="hover:text-indigo-600 transition-colors">
@@ -195,19 +222,17 @@ export default function App() {
       {selectedElement && (
         <ElementDetailModal
           element={selectedElement}
-          onClose={() => setSelectedElement(null)}
-          onOpenARWithElement={handleOpenARWithElement}
+          onClose={handleCloseElement}
         />
       )}
 
-      {showARScanner && (
-        <ARScanner
+      {showQRScanner && (
+        <QRScanner
           onClose={() => {
-            setShowARScanner(false);
-            setArTargetElement(undefined);
+            setShowQRScanner(false);
             setActiveNavTab('table');
           }}
-          initialElement={arTargetElement}
+          onSelectElement={handleSelectElement}
         />
       )}
 
@@ -217,7 +242,7 @@ export default function App() {
             setShowQRGallery(false);
             setActiveNavTab('table');
           }}
-          onOpenARWithElement={handleOpenARWithElement}
+          onSelectElement={handleSelectElement}
         />
       )}
 

@@ -1,9 +1,9 @@
 import React from 'react';
-import { Atom, Camera, Bot } from 'lucide-react';
+import { Atom, ScanLine, QrCode, Bot } from 'lucide-react';
 
 interface MobileBottomNavProps {
-  activeTab: 'table' | 'ar' | 'qr' | 'ai';
-  onSelectTab: (tab: 'table' | 'ar' | 'qr' | 'ai') => void;
+  activeTab: 'table' | 'scanner' | 'qr' | 'ai';
+  onSelectTab: (tab: 'table' | 'scanner' | 'qr' | 'ai') => void;
 }
 
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
@@ -31,25 +31,44 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         <span className="text-[10px] font-mono mt-0.5">Tabela</span>
       </button>
 
-      {/* Scanner RA Tab */}
+      {/* Scanner QR Tab */}
       <button
-        onClick={() => onSelectTab('ar')}
+        onClick={() => onSelectTab('scanner')}
         className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${
-          activeTab === 'ar'
+          activeTab === 'scanner'
             ? 'text-indigo-600 font-bold scale-105'
             : 'text-slate-600 hover:text-slate-900 font-medium'
         }`}
       >
         <div
           className={`p-1.5 rounded-xl transition-all ${
-            activeTab === 'ar'
+            activeTab === 'scanner'
               ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/30'
               : 'bg-indigo-50 text-indigo-600'
           }`}
         >
-          <Camera className="w-5 h-5" />
+          <ScanLine className="w-5 h-5" />
         </div>
-        <span className="text-[10px] font-mono mt-0.5">Scanner RA</span>
+        <span className="text-[10px] font-mono mt-0.5">Ler QR</span>
+      </button>
+
+      {/* Cartas QR Tab */}
+      <button
+        onClick={() => onSelectTab('qr')}
+        className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl transition-all ${
+          activeTab === 'qr'
+            ? 'text-amber-600 font-bold scale-105'
+            : 'text-slate-600 hover:text-slate-900 font-medium'
+        }`}
+      >
+        <div
+          className={`p-1.5 rounded-xl transition-all ${
+            activeTab === 'qr' ? 'bg-amber-100 text-amber-700' : 'bg-transparent'
+          }`}
+        >
+          <QrCode className="w-5 h-5" />
+        </div>
+        <span className="text-[10px] font-mono mt-0.5">Cartas QR</span>
       </button>
 
       {/* Prof. IA Tab */}

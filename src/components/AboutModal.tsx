@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, Sparkles, Atom, Camera, Bot, QrCode, Download, ShieldCheck } from 'lucide-react';
+import { X, Sparkles, Atom, Bot, QrCode, Download, ShieldCheck } from 'lucide-react';
 
 interface AboutModalProps {
   onClose: () => void;
@@ -21,7 +21,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ onClose }) => {
             </div>
             <div>
               <div className="inline-flex items-center gap-1 text-[10px] font-mono font-bold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded border border-indigo-200">
-                <Sparkles className="w-3 h-3 text-indigo-600" /> PWA • Realidade Aumentada 3D
+                <Sparkles className="w-3 h-3 text-indigo-600" /> PWA • QR Code & Vídeo
               </div>
               <h3 className="text-base font-black text-slate-900 font-sans tracking-tight">
                 Sobre o ElementalPro
@@ -44,7 +44,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ onClose }) => {
               Explorador da Tabela Periódica
             </h4>
             <p className="text-slate-600">
-              Toque em qualquer elemento para examinar propriedades atômicas, assistir a vídeos demonstrativos no YouTube ou escanear o <strong>QR Code com a Câmera RA</strong> para interagir em 3D.
+              Toque em qualquer elemento para assistir a vídeos demonstrativos no YouTube, examinar propriedades atômicas ou escanear o <strong>QR Code do elemento</strong> para abrir sua página diretamente.
             </p>
           </div>
 
@@ -68,12 +68,12 @@ export const AboutModal: React.FC<AboutModalProps> = ({ onClose }) => {
 
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-start gap-3">
                 <div className="p-2 bg-indigo-600 text-white rounded-lg shrink-0">
-                  <Camera className="w-4 h-4" />
+                  <QrCode className="w-4 h-4" />
                 </div>
                 <div>
-                  <h6 className="font-bold text-slate-900 text-xs">Scanner RA (Realidade Aumentada)</h6>
+                  <h6 className="font-bold text-slate-900 text-xs">Cartas e Leitor de QR Code</h6>
                   <p className="text-[11px] text-slate-500">
-                    Projete avatares 3D e cartas dos elementos diretamente na sua câmera em tempo real.
+                    Escaneie o QR Code de qualquer carta para abrir diretamente a página do elemento com o vídeo em destaque.
                   </p>
                 </div>
               </div>

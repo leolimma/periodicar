@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tabela-periodica-ra-v1';
+const CACHE_NAME = 'tabela-periodica-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
