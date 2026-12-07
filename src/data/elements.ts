@@ -150,7 +150,7 @@ export const ELEMENTS: ChemicalElement[] = [
     summary: 'O metal mais leve da Tabela Periódica. É tão macio que pode ser cortado com uma faca simples e flutua na água.',
     applications: ['Baterias recarregáveis para smartphones e veículos elétricos', 'Medicamentos estabilizadores do humor', 'Ligas metálicas aeroespaciais leves'],
     safetyInfo: 'Reage violentamente com a água, liberando gás hidrogênio.',
-    youtubeVideoId: 'f0X1e4cTz30',
+    youtubeVideoId: 'vEflQHVdxS8',
     characterName: 'LithiumVolt',
     characterPersonality: 'E aí! Sou o LithiumVolt! Movimento os smartphones e carros elétricos do mundo inteiro com minha energia pura!',
     characterColor: '#ef4444'
